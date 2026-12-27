@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QUANTUM PERPETUUM MOBILE — Цифровые сервисы, ИИ-боты и 5D-голограммы</title>
+  <style>
+    :root {
+      --bg: #070913;
+      --card: rgba(17, 24, 45, 0.82);
+      --border: rgba(99, 102, 241, 0.28);
+      --border-hover: rgba(56, 189, 248, 0.7);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --gold: #fbbf24;
+      --green: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 25%, rgba(129, 140, 248, 0.16), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.08), transparent 45%);
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(7, 9, 19, 0.88);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px; gap: 16px;
+    }
+    .logo {
+      font-weight: 800; font-size: 1.05rem; letter-spacing: 0.04em;
+      background: linear-gradient(90deg, #38bdf8, #a78bfa);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .logo span {
+      display: block; font-size: 0.72rem; font-weight: 500;
+      -webkit-text-fill-color: var(--muted); letter-spacing: 0.02em;
+    }
+    .nav-links { display: flex; gap: 22px; font-size: 0.9rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .btn-top {
+      padding: 10px 18px; border-radius: 12px; font-weight: 600; font-size: 0.88rem;
+      background: linear-gradient(135deg, #0284c7, #6366f1);
+      color: #fff; transition: 0.25s; white-space: nowrap;
+    }
+    .btn-top:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(56, 189, 248, 0.3); }
+    .hero { padding: 68px 0 44px; text-align: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--accent); margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(1.9rem, 4.5vw, 3.25rem); font-weight: 800; line-height: 1.15;
+      max-width: 880px; margin: 0 auto 20px;
+    }
+    h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, #38bdf8, #c084fc, #fbbf24);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: var(--muted); font-size: 1.06rem; max-width: 680px; margin: 0 auto 30px; }
+    .hero-stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
+    .stat-pill {
+      background: var(--card); border: 1px solid rgba(255,255,255,0.08);
+      padding: 10px 18px; border-radius: 14px; font-size: 0.88rem; color: #cbd5e1;
+    }
+    .stat-pill strong { color: var(--text); }
+    .section-title { font-size: 1.75rem; font-weight: 800; margin: 36px 0 8px; }
+    .section-sub { color: var(--muted); margin-bottom: 26px; font-size: 0.96rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 22px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 26px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      backdrop-filter: blur(14px); transition: 0.3s ease;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--border-hover); box-shadow: 0 18px 40px rgba(2, 6, 23, 0.7); }
+    .card-tag {
+      display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; padding: 4px 10px; border-radius: 8px; margin-bottom: 14px;
+      background: rgba(99, 102, 241, 0.18); color: #a5b4fc; width: fit-content;
+    }
+    .card-tag.gold { background: rgba(251, 191, 36, 0.16); color: var(--gold); }
+    .card-tag.green { background: rgba(52, 211, 153, 0.16); color: var(--green); }
+    .card h3 { font-size: 1.28rem; font-weight: 700; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 0.93rem; margin-bottom: 16px; }
+    .features { list-style: none; margin-bottom: 20px; display: grid; gap: 8px; font-size: 0.88rem; color: #cbd5e1; }
+    .features li::before { content: "✦ "; color: var(--accent); font-weight: 700; }
+    .price-box {
+      padding: 12px 14px; border-radius: 12px; background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255,255,255,0.06); margin-bottom: 16px; font-size: 0.88rem;
+    }
+    .price-box strong { color: var(--gold); font-size: 1rem; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      flex: 1 1 110px; text-align: center; padding: 11px 12px; border-radius: 12px;
+      font-weight: 600; font-size: 0.86rem; transition: 0.2s;
+    }
+    .btn-tg { background: #0284c7; color: #fff; }
+    .btn-tg:hover { background: #0369a1; }
+    .btn-max { background: rgba(129, 140, 248, 0.22); border: 1px solid rgba(129, 140, 248, 0.45); color: #e0e7ff; }
+    .btn-max:hover { background: rgba(129, 140, 248, 0.35); }
+    .btn-web { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: #fff; }
+    .btn-web:hover { background: rgba(255,255,255,0.16); }
+    .partner-box {
+      margin: 52px 0; padding: 30px; border-radius: 24px;
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(99, 102, 241, 0.18));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .partner-box h2 { font-size: 1.4rem; margin-bottom: 6px; }
+    .partner-box p { color: #cbd5e1; max-width: 680px; font-size: 0.94rem; }
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 40px 0 56px; margin-top: 40px; color: var(--muted); font-size: 0.86rem;
+    }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; margin-bottom: 24px; }
+    .footer-grid h4 { color: var(--text); margin-bottom: 10px; font-size: 0.98rem; }
+    .footer-links { display: flex; flex-direction: column; gap: 8px; }
+    .footer-links a:hover { color: var(--accent); }
+    .legal-note { padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.06); font-size: 0.8rem; line-height: 1.55; color: #64748b; }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero { padding: 48px 0 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">
+      QUANTUM PERPETUUM MOBILE
+      <span>IT-студия • г. Кинешма • Работаем по всей РФ</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#catalog">Сервисы и боты</a>
+      <a href="#partner">Партнёрам 20%</a>
+      <a href="legal.html#oferta">Оферта (54-ФЗ)</a>
+      <a href="legal.html#privacy">Политика 152-ФЗ</a>
+    </nav>
+    <a href="https://t.me" target="_blank" class="btn-top">Связаться со студией</a>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="badge">🇷🇺 Telegram + Российский мессенджер MAX + Web</div>
+    <h1>Умные сервисы для бизнеса, ЖКХ и <em>живые 5D-открытки</em></h1>
+    <p>
+      Единая экосистема цифровых продуктов с поддержкой ИИ, фото-аналитики и официальной онлайн-оплатой по 54-ФЗ. Запускайте любой сервис за 1 минуту в удобном мессенджере.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-pill">⚡ <strong>24/7</strong> работа на серверах РФ</div>
+      <div class="stat-pill">🤖 <strong>ИИ + Зрение</strong> (проверка фото и текста)</div>
+      <div class="stat-pill">🧾 <strong>54-ФЗ и Безнал</strong> для ООО, ИП и ТСЖ</div>
+    </div>
+  </section>
+
+  <section id="catalog">
+    <h2 class="section-title">Каталог платформ и чат-ботов</h2>
+    <p class="section-sub">Выберите нужный инструмент и перейдите в Telegram, мессенджер MAX или веб-конструктор.</p>
+
+    <div class="grid">
+      <article class="card">
+        <div>
+          <span class="card-tag gold">Хит • Для людей и B2B</span>
+          <h3>✨ Quantum Cards + 5D HoloStudio</h3>
+          <p>Живые музыкальные открытки и 5D-голограммы из ваших фото с реакцией на басы, наклоны телефона, голосом и скретч-слоем.</p>
+          <ul class="features">
+            <li>Бесплатные шаблоны (Рождество, Пасха, 8 Марта, ДР)</li>
+            <li>Конструктор (49 ₽) и 5D-Голограмма PRO (119 ₽)</li>
+            <li>Свадебная VIP-открытка с 5D и анкетой гостя (899 ₽)</li>
+            <li>B2B для цветочных и кофеен + вечная лицензия 100 000 ₽</li>
+          </ul>
+        </div>
+        <div>
+          <div class="price-box">Тарифы: <strong>от 0 ₽ до 899 ₽</strong> • B2B с брендом магазина</div>
+          <div class="btn-group">
+            <a href="https://t.me" target="_blank" class="btn btn-tg">Telegram</a>
+            <a href="https://max.ru" target="_blank" class="btn btn-max">MAX</a>
+            <a href="/create" target="_blank" class="btn btn-web">Сайт</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="card-tag">B2B • ППР № 1479 и 123-ФЗ</span>
+          <h3>🔥 Пожарный контроль PRO v4.0</h3>
+          <p>Цифровой журнал пожарной безопасности для предприятий, школ, ТЦ и магазинов. Защита от штрафов по ст. 20.4 КоАП РФ.</p>
+          <ul class="features">
+            <li>ИИ-инспектор (голос/текст) по нормам МЧС</li>
+            <li>Фото-обходы по QR с БПФ-фильтром и защитой от экрана</li>
+            <li>Контроль сроков огнетушителей, СИЗ, рукавов и АПС</li>
+            <li>Готовый 5-листовой Excel-журнал и приказы Word</li>
+          </ul>
+        </div>
+        <div>
+          <div class="price-box">Демо 7 дней (по ИНН) • Подписка: <strong>от 1 990 ₽/мес</strong></div>
+          <div class="btn-group">
+            <a href="https://t.me" target="_blank" class="btn btn-tg">Telegram</a>
+            <a href="https://max.ru" target="_blank" class="btn btn-max">MAX</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="card-tag green">ЖКХ • ПП РФ № 491 и № 290</span>
+          <h3>🏢 ДомКонтроль PRO (ТСЖ / УК)</h3>
+          <p>Цифровая диспетчерская и контроль уборки дома по одной QR-наклейке в подъезде для председателя, дворников и жильцов.</p>
+          <ul class="features">
+            <li>Фото-отчёты уборки снега и кровли «ДО / ПОСЛЕ» для ГЖИ</li>
+            <li>ИИ-диспетчер заявок жильцов (сантехник, электрик)</li>
+            <li>Сбор показаний счётчиков и Excel-выгрузка бухгалтеру</li>
+            <li>Безопасный вход персонала по ПИН-коду</li>
+          </ul>
+        </div>
+        <div>
+          <div class="price-box">Демо 7 дней (по ИНН) • Подписка: <strong>от 2 990 ₽/мес</strong></div>
+          <div class="btn-group">
+            <a href="https://t.me" target="_blank" class="btn btn-tg">Telegram</a>
+            <a href="https://max.ru" target="_blank" class="btn btn-max">MAX</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="card-tag">Медицина и общепит • СанПиН</span>
+          <h3>🩺 МедКонтроль / СанПиН PRO</h3>
+          <p>Автоматизация журналов температурного режима холодильников, кварцевания кабинетов и сроков годности препаратов.</p>
+          <ul class="features">
+            <li>Фотофиксация термометров по QR-меткам</li>
+            <li>Напоминания персоналу в Telegram и MAX</li>
+            <li>Выгрузка отчётов для проверок Роспотребнадзора</li>
+          </ul>
+        </div>
+        <div>
+          <div class="price-box">Статус: <strong>Подключение по заявке</strong></div>
+          <div class="btn-group">
+            <a href="https://t.me" target="_blank" class="btn btn-tg">Запросить доступ</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="card-tag gold">Под ключ • Интеграции</span>
+          <h3>⚙️ Разработка ботов и ИИ под ключ</h3>
+          <p>Создадим индивидуального бота, мини-приложение или связку с 1С, Битрикс24, AmoCRM и ЮKassa для вашего бизнеса.</p>
+          <ul class="features">
+            <li>Запуск сразу на двух платформах: Telegram + MAX</li>
+            <li>Внедрение нейросетей (GPT, Whisper, ИИ-зрение)</li>
+            <li>Установка на ваш VPS с сертификатами Минцифры РФ</li>
+          </ul>
+        </div>
+        <div>
+          <div class="price-box">Стоимость разработки: <strong>от 25 000 ₽</strong></div>
+          <div class="btn-group">
+            <a href="https://t.me" target="_blank" class="btn btn-tg">Обсудить проект</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="partner" class="partner-box">
+    <div>
+      <h2>🤝 Партнёрская программа — 20% пожизненно</h2>
+      <p>Рекомендуйте наши сервисы предпринимателям, цветочным магазинам, пожарным фирмам и председателям ТСЖ. Получайте 20% с каждой оплаты и всех последующих продлений приведённых клиентов.</p>
+    </div>
+    <a href="https://t.me" target="_blank" class="btn-top">Стать партнёром</a>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>QUANTUM PERPETUUM MOBILE</h4>
+        <p>Разработка программного обеспечения, SaaS-платформ и ИИ-решений для бизнеса и ЖКХ.</p>
+        <p style="margin-top:8px;">📍 Ивановская обл., г. Кинешма</p>
+      </div>
+      <div>
+        <h4>Контакты и поддержка</h4>
+        <div class="footer-links">
+          <a href="tel:+79612454684">📞 +7 (961) 245-46-84</a>
+          <a href="mailto:timohasp88@mail.ru">📧 timohasp88@mail.ru</a>
+          <a href="https://t.me" target="_blank">💬 Telegram: @Krylov_Dmitriy_it_studio</a>
+        </div>
+      </div>
+      <div>
+        <h4>Документы и правовая информация</h4>
+        <div class="footer-links">
+          <a href="legal.html#oferta">📄 Публичная оферта (54-ФЗ)</a>
+          <a href="legal.html#privacy">🔒 Политика обработки ПДн (152-ФЗ)</a>
+          <a href="legal.html#requisites">🏢 Реквизиты правообладателя</a>
+        </div>
+      </div>
+    </div>
+    <div class="legal-note">
+      * Стоимость всех платных тарифов, подписок и бессрочных лицензий подлежит ежегодной переиндексации на уровень официальной инфляции (индекса потребительских цен) по данным Росстата РФ. Сервисы «Пожарный контроль PRO» и «ДомКонтроль PRO» являются вспомогательными инструментами автоматизации документооборота; ответственность за фактическое соблюдение норм ППР № 1479 и ПП РФ № 491 несёт руководитель организации.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
